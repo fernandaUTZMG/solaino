@@ -10,6 +10,10 @@ export type BodegaProjectStatus =
   | 'diseno_aprobado'
   | 'en_programacion'
   | 'revision_programacion'
+  | 'en_perfilado'
+  | 'en_maquinado'
+  | 'en_detallado'
+  | 'en_armado'
   | 'en_foto'
   | 'terminado'
 
@@ -41,6 +45,10 @@ export function bodegaProjectStatusLabelEs(s: BodegaProjectStatus): string {
   if (s === 'diseno_aprobado') return 'Diseño aprobado'
   if (s === 'en_programacion') return 'En programación'
   if (s === 'revision_programacion') return 'Revisión programación'
+  if (s === 'en_perfilado') return 'En perfilado'
+  if (s === 'en_maquinado') return 'En maquinado'
+  if (s === 'en_detallado') return 'En detallado'
+  if (s === 'en_armado') return 'En armado'
   if (s === 'en_foto') return 'En foto'
   return 'Terminado'
 }

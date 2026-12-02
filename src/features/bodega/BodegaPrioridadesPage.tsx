@@ -32,6 +32,10 @@ const STATUS_ES: Record<string, string> = {
   diseno_aprobado: 'Diseño aprobado',
   en_programacion: 'En programación',
   revision_programacion: 'Revisión prog.',
+  en_perfilado: 'En perfilado',
+  en_maquinado: 'En maquinado',
+  en_detallado: 'En detallado',
+  en_armado: 'En armado',
   en_foto: 'En foto',
   terminado: 'Terminado',
 }

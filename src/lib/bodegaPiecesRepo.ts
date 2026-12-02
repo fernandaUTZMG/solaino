@@ -300,7 +300,7 @@ export async function fetchPiecesForMassArmado(): Promise<BodegaProjectPieceWith
   const { data, error } = await sb
     .from('bodega_project_pieces')
     .select(sel)
-    .in('bodega_projects.status', ['en_programacion', 'revision_programacion'])
+    .in('bodega_projects.status', ['en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado'])
 
   if (error) {
     const msg = [error.message, error.details].join(' ')

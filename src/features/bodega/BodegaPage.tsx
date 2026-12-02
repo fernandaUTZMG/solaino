@@ -200,6 +200,10 @@ type ProjectStatus =
   | 'diseno_aprobado'
   | 'en_programacion'
   | 'revision_programacion'
+  | 'en_perfilado'
+  | 'en_maquinado'
+  | 'en_detallado'
+  | 'en_armado'
   | 'en_foto'
   | 'terminado'
 
@@ -236,6 +240,10 @@ function statusLabel(s: ProjectStatus): string {
   if (s === 'diseno_aprobado') return 'Diseño aprobado'
   if (s === 'en_programacion') return 'En programación'
   if (s === 'revision_programacion') return 'Revisión programación'
+  if (s === 'en_perfilado') return 'En perfilado'
+  if (s === 'en_maquinado') return 'En maquinado'
+  if (s === 'en_detallado') return 'En detallado'
+  if (s === 'en_armado') return 'En armado'
   if (s === 'en_foto') return 'En foto'
   return 'Terminado'
 }
@@ -249,6 +257,10 @@ function statusTone(s: ProjectStatus): string {
   if (s === 'diseno_aprobado') return 'bg-emerald-50 text-emerald-800 border-emerald-200'
   if (s === 'en_programacion') return 'bg-programacion-50 text-programacion-900 border-programacion-200'
   if (s === 'revision_programacion') return 'bg-orange-50 text-orange-900 border-orange-200'
+  if (s === 'en_perfilado') return 'bg-teal-50 text-teal-900 border-teal-200'
+  if (s === 'en_maquinado') return 'bg-emerald-50 text-emerald-900 border-emerald-200'
+  if (s === 'en_detallado') return 'bg-violet-50 text-violet-900 border-violet-200'
+  if (s === 'en_armado') return 'bg-sky-50 text-sky-900 border-sky-200'
   if (s === 'en_foto') return 'bg-amber-50 text-amber-950 border-amber-200'
   return 'bg-emerald-50 text-emerald-800 border-emerald-200'
 }
@@ -1038,7 +1050,7 @@ export function BodegaPage(props: {
       return
     }
     const st = designModalProject.status
-    if (!['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion'].includes(st)) {
+    if (!['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado'].includes(st)) {
       setDesignZipPaths([])
       setDesignZipPathsError(null)
       return
@@ -3605,7 +3617,7 @@ export function BodegaPage(props: {
                         designPaths={destinosDesignPaths}
                         routesLocked={programmingRoutesLocked}
                         designConfirmed={
-                          ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'terminado'].includes(
+                          ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado', 'terminado'].includes(
                             designModalProject.status,
                           ) && pendingDesignReviewVersion == null
                         }
@@ -3652,7 +3664,7 @@ export function BodegaPage(props: {
                   projectStatus={designModalProject.status}
                   routesLocked={programmingRoutesLocked}
                   designReady={
-                    ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'terminado'].includes(
+                    ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado', 'terminado'].includes(
                       designModalProject.status,
                     ) && step3FolderStatus.complete
                   }
@@ -3872,6 +3884,10 @@ export function BodegaPage(props: {
                           !canProgramadoraSolicitarCierre(projectPieces) ||
                           !(
                             designModalProject.status === 'en_programacion' ||
+                            designModalProject.status === 'en_perfilado' ||
+                            designModalProject.status === 'en_maquinado' ||
+                            designModalProject.status === 'en_detallado' ||
+                            designModalProject.status === 'en_armado' ||
                             designModalProject.status === 'diseno_aprobado'
                           )
                         }
@@ -4026,6 +4042,10 @@ export function BodegaPage(props: {
                   <option value="diseno_aprobado">Diseño aprobado</option>
                   <option value="en_programacion">En programación</option>
                   <option value="revision_programacion">Revisión programación</option>
+                  <option value="en_perfilado">En perfilado</option>
+                  <option value="en_maquinado">En maquinado</option>
+                  <option value="en_detallado">En detallado</option>
+                  <option value="en_armado">En armado</option>
                   <option value="en_foto">En foto</option>
                   <option value="terminado">Terminado</option>
                 </select>

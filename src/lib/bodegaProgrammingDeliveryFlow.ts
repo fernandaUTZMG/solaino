@@ -94,7 +94,7 @@ export async function runProgrammingDeliveryUpload(args: {
   await closeProgrammingDeliveryClock(args.project.id)
 
   if (
-    !['en_programacion', 'revision_programacion', 'terminado'].includes(args.project.status)
+    !['en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado', 'terminado'].includes(args.project.status)
   ) {
     await supervisorSetProjectStatus({
       projectId: args.project.id,

@@ -53,6 +53,10 @@ function statusLabelEs(s: string): string {
     diseno_aprobado: 'Diseño aprobado',
     en_programacion: 'En programación',
     revision_programacion: 'Revisión programación',
+    en_perfilado: 'En perfilado',
+    en_maquinado: 'En maquinado',
+    en_detallado: 'En detallado',
+    en_armado: 'En armado',
     en_foto: 'En foto',
     terminado: 'Terminado',
   }
@@ -71,6 +75,10 @@ function statusPillClass(status: string): string {
       return 'bg-sky-100 text-sky-900 ring-sky-200/70'
     case 'en_programacion':
     case 'revision_programacion':
+    case 'en_perfilado':
+    case 'en_maquinado':
+    case 'en_detallado':
+    case 'en_armado':
     case 'en_foto':
       return 'bg-amber-100 text-amber-950 ring-amber-200/70'
     case 'pendiente':

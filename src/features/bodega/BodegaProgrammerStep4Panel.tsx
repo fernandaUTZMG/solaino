@@ -126,7 +126,7 @@ export function BodegaProgrammerStep4Panel(props: Props) {
   const adminLike = canManageBodegaLikeAdmin(props.role)
   const canEdit = prog || adminLike
 
-  const designApproved = ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion'].includes(
+  const designApproved = ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado'].includes(
     props.projectStatus,
   )
 

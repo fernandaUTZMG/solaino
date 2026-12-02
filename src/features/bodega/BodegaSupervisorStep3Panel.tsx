@@ -43,7 +43,7 @@ export function BodegaSupervisorStep3Panel(props: Props) {
   /** La diseñadora puede entregar el ensamble partido en varios .x_t: se confirman uno por uno. */
   const pendingReviewCount = props.designEntregaVersions.filter((v) => v.status === 'en_revision').length
 
-  const designApproved = ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion'].includes(
+  const designApproved = ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado'].includes(
     props.projectStatus,
   )
 

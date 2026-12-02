@@ -229,7 +229,11 @@ async function registerDesignZipVersionForProject(args: {
       st === 'diseno_parcial' ||
       st === 'diseno_aprobado' ||
       st === 'en_programacion' ||
-      st === 'revision_programacion')
+      st === 'revision_programacion' ||
+      st === 'en_perfilado' ||
+      st === 'en_maquinado' ||
+      st === 'en_detallado' ||
+      st === 'en_armado')
 
   const externalProvider =
     cat === 'entrega_diseno' &&

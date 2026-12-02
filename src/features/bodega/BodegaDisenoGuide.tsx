@@ -77,7 +77,7 @@ export function BodegaDisenoGuide(props: {
   if (props.pendingReview) activeStep = 3
   else if (props.projectStatus === 'modificacion_diseno') activeStep = 2
   else if (
-    ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'terminado'].includes(
+    ['diseno_aprobado', 'diseno_parcial', 'en_programacion', 'revision_programacion', 'en_perfilado', 'en_maquinado', 'en_detallado', 'en_armado', 'terminado'].includes(
       props.projectStatus,
     )
   ) {

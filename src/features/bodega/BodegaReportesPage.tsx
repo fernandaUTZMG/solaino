@@ -437,6 +437,10 @@ export function BodegaReportesPage(_props: { role: AppRole }) {
               <option value="all">Todos</option>
               <option value="en_diseno">En diseño</option>
               <option value="en_programacion">En programación</option>
+              <option value="en_perfilado">En perfilado</option>
+              <option value="en_maquinado">En maquinado</option>
+              <option value="en_detallado">En detallado</option>
+              <option value="en_armado">En armado</option>
               <option value="terminado">Terminado</option>
             </select>
           </label>

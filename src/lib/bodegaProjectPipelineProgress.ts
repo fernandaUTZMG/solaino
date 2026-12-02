@@ -50,6 +50,10 @@ export function projectUsesOperationalPipeline(status: string): boolean {
     status === 'diseno_parcial' ||
     status === 'en_programacion' ||
     status === 'revision_programacion' ||
+    status === 'en_perfilado' ||
+    status === 'en_maquinado' ||
+    status === 'en_detallado' ||
+    status === 'en_armado' ||
     status === 'terminado'
   )
 }

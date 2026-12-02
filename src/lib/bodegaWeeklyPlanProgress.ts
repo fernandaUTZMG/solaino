@@ -43,6 +43,10 @@ const DISENO_COMPLETE_STATUSES = new Set([
   'en_foto',
   'revision_programacion',
   'en_programacion',
+  'en_perfilado',
+  'en_maquinado',
+  'en_detallado',
+  'en_armado',
   'diseno_aprobado',
 ])
 
