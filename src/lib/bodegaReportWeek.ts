@@ -166,7 +166,7 @@ export function shopWeekTimes(args: {
       ...work.filter((row) => SHOP_MACHINE_WORK_LANES.includes(row.lane)),
     ],
     now,
-    'wall',
+    'business',
   )
   const perfiladoMin = mergedMinutes(
     pieces.filter((row) => row.lane === 'perfilado_operador'),
@@ -333,7 +333,7 @@ function laneMinutes(
   return seconds / 60
 }
 
-/** Tiempos por pieza: maquinado en reloj real; el resto en horario de oficina. */
+/** Tiempos por pieza, todos en horario de oficina (lun–vie 8:00–17:30). */
 export function buildReportPieceLines(args: {
   pieces: BodegaProjectPieceRow[]
   intervals: BodegaPieceIntervalRow[]
@@ -352,8 +352,8 @@ export function buildReportPieceLines(args: {
     destino: destinoEs(piece.programmer_bucket),
     progWeekMin: laneMinutes(args.weekIntervals, piece.id, PROG_LANES, args.weekEnd, false),
     progTotalMin: laneMinutes(args.intervals, piece.id, PROG_LANES, args.now, false),
-    maquinadoWeekMin: laneMinutes(args.weekIntervals, piece.id, ['maquinado'], args.weekEnd, true),
-    maquinadoTotalMin: laneMinutes(args.intervals, piece.id, ['maquinado'], args.now, true),
+    maquinadoWeekMin: laneMinutes(args.weekIntervals, piece.id, ['maquinado'], args.weekEnd, false),
+    maquinadoTotalMin: laneMinutes(args.intervals, piece.id, ['maquinado'], args.now, false),
     perfiladoMin: laneMinutes(args.intervals, piece.id, ['perfilado_operador'], args.now, false),
     detalladoMin: laneMinutes(args.intervals, piece.id, ['detallado'], args.now, false),
     armadoMin: laneMinutes(args.intervals, piece.id, ['armado'], args.now, false),

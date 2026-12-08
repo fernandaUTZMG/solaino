@@ -5,6 +5,8 @@ type Props = {
   active: boolean
   label?: string
   hint?: string
+  /** Reloj abierto, pero ahora mismo está fuera de lun–vie 8:00–17:30. */
+  outsideHours?: boolean
   /** Minutos hábiles acumulados (opcional, texto pequeño). */
   businessMinutes?: number
   businessMinutesLabel?: string
@@ -54,7 +56,11 @@ export function BodegaLiveClock(props: Props) {
       >
         {display}
       </p>
-      {props.active ? (
+      {props.active && props.outsideHours ? (
+        <p className={['mt-2 text-[11px] font-bold uppercase tracking-wide', tone === 'navy' ? 'text-amber-200' : 'text-amber-800'].join(' ')}>
+          Pausado fuera de horario
+        </p>
+      ) : props.active ? (
         <p className={['mt-2 text-[11px] font-bold uppercase tracking-wide', tone === 'navy' ? 'text-emerald-300' : 'text-emerald-700'].join(' ')}>
           En curso
         </p>

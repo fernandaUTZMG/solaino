@@ -4,7 +4,7 @@ import {
   aggregatePieceMinutesByLane,
   closeAllOpenPieceIntervals,
   fetchPieceIntervals,
-  pieceLaneElapsedSeconds,
+  pieceLaneBusinessSeconds,
   startPieceInterval,
 } from '../../lib/bodegaPieceIntervalsRepo'
 import { formatSecondsAsHms } from '../../lib/maquinadoEstimatedTime'
@@ -467,7 +467,7 @@ export function BodegaOperatorMaquinadoWorkspace(props: Props) {
                             {proj?.nombre ?? 'Proyecto'}
                           </span>
                           <span className="font-mono text-[12px] font-bold tabular-nums text-section-navy">
-                            {formatSecondsAsHms(pieceLaneElapsedSeconds(iv, r.id, LANE, clockNow))}
+                            {formatSecondsAsHms(pieceLaneBusinessSeconds(iv, r.id, LANE, clockNow))}
                             {active ? (
                               <span className="ml-1.5 text-[10px] font-bold uppercase text-emerald-700">●</span>
                             ) : null}

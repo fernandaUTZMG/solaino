@@ -228,7 +228,7 @@ export function aggregatePieceMinutesByLane(
   return m
 }
 
-/** Minutos de reloj real (no solo horario hábil) por carril de pieza. Útil en maquinado CNC. */
+/** Minutos de reloj corrido por carril de pieza. El maquinado del taller no usa esta cuenta. */
 export function aggregatePieceWallMinutesByLane(
   rows: BodegaPieceIntervalRow[],
   nowRef: Date = new Date(),

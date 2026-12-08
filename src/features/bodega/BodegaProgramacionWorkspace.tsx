@@ -186,7 +186,7 @@ export function BodegaProgramacionWorkspace(props: Props) {
           <div className={progStepHeader}>
             <div>
               <h3 className="text-[15px] font-bold text-section-navy">Tiempos por línea</h3>
-              <p className="mt-0.5 text-[13px] text-slate-500">Tiempo de reloj real acumulado en programación.</p>
+              <p className="mt-0.5 text-[13px] text-slate-500">Tiempo de lun–vie, de 8:00 a 17:30, acumulado en programación.</p>
             </div>
           </div>
           <div className={progStepBody}>{props.timesPanel}</div>

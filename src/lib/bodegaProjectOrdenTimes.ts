@@ -8,7 +8,6 @@ import {
 } from './bodegaWorkIntervalsRepo'
 import {
   aggregatePieceMinutesByLane,
-  aggregatePieceWallMinutesByLane,
   type BodegaPieceIntervalRow,
   type BodegaPieceLane,
 } from './bodegaPieceIntervalsRepo'
@@ -54,14 +53,6 @@ const WORK_MAQUINADO_LANES: BodegaWorkIntervalLane[] = [
 
 const PIECE_PROGRAMACION_LANES: BodegaPieceLane[] = ['programacion_cnc', 'programacion_torno']
 
-function sumWorkWallMinutes(
-  rows: BodegaWorkIntervalRow[],
-  lanes: BodegaWorkIntervalLane[],
-  now: Date,
-): number {
-  return programmingElapsedSeconds(rows, [], now, lanes, []) / 60
-}
-
 /**
  * Segundos hábiles de programación, lun–vie 8:00–17:30.
  * Solo cuenta el reloj de cada pieza: Inicio y Fin al subir el archivo.
@@ -85,7 +76,7 @@ export function programmingBusinessSeconds(
   return s
 }
 
-/** Segundos de reloj real (máquina y otros carriles que no usan horario de oficina). */
+/** Segundos de reloj corrido. El maquinado que ve el taller no usa esta cuenta. */
 export function programmingElapsedSeconds(
   workIntervals: BodegaWorkIntervalRow[],
   pieceIntervals: BodegaPieceIntervalRow[],
@@ -116,13 +107,12 @@ export function computeProjectOrdenTimes(args: {
   const now = args.nowRef ?? nowDate()
   const byWork = aggregateBusinessMinutesByLane(args.workIntervals, now)
   const byPiece = aggregatePieceMinutesByLane(args.pieceIntervals, now)
-  // Maquinado CNC: minutos de reloj real (la máquina no se limita al horario de oficina).
-  const byPieceWall = aggregatePieceWallMinutesByLane(args.pieceIntervals, now)
 
   const disenoMin = byWork.get('diseno') ?? 0
   const programacionMin = programmingBusinessSeconds(args.workIntervals, args.pieceIntervals, now) / 60
   const maquinadoMin =
-    (byPieceWall.get('maquinado') ?? 0) + sumWorkWallMinutes(args.workIntervals, WORK_MAQUINADO_LANES, now)
+    (byPiece.get('maquinado') ?? 0) +
+    WORK_MAQUINADO_LANES.reduce((sum, lane) => sum + (byWork.get(lane) ?? 0), 0)
   const perfiladoMin = byPiece.get('perfilado_operador') ?? 0
   const detalladoMin = byPiece.get('detallado') ?? 0
   const armadoMin = (byPiece.get('armado') ?? 0) + (byWork.get('armado') ?? 0)

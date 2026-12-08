@@ -45,9 +45,7 @@ export function BodegaDeliverySectionTimeStrip(props: Props) {
           <p className={[theme.headerSubtitle, 'mt-0.5 text-[11px]'].join(' ')}>{props.detail}</p>
         ) : (
           <p className={[theme.headerSubtitle, 'mt-0.5 text-[11px]'].join(' ')}>
-            {props.tab === 'cnc' || props.tab === 'maquinado'
-              ? 'Tiempo de reloj real (igual al cronómetro)'
-              : 'Minutos hábiles (lun–vie, horario de planta)'}
+            Minutos hábiles (lun–vie 8:00–17:30)
             {tabOpen ? ' · hay reloj en curso' : ''}
           </p>
         )}

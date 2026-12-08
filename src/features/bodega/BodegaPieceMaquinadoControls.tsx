@@ -1,4 +1,5 @@
-import { pieceLaneElapsedSeconds, type BodegaPieceIntervalRow } from '../../lib/bodegaPieceIntervalsRepo'
+import { pieceLaneBusinessSeconds, type BodegaPieceIntervalRow } from '../../lib/bodegaPieceIntervalsRepo'
+import { isInsideWorkSchedule } from '../../lib/workHours'
 import { formatWorkMinutesShort } from '../../lib/bodegaWorkIntervalsRepo'
 import { BodegaLiveClock } from './BodegaLiveClock.tsx'
 import { useLiveClockTick } from './useLiveClockTick.ts'
@@ -69,7 +70,8 @@ function StepBadge(props: { n: number; done: boolean; current: boolean }) {
 export function BodegaPieceMaquinadoControls(props: Props) {
   const active = pieceHasOpenMaquinadoInterval(props.intervals, props.piece.id)
   const clockNow = useLiveClockTick(active)
-  const elapsedSec = pieceLaneElapsedSeconds(props.intervals, props.piece.id, 'maquinado', clockNow)
+  const elapsedSec = pieceLaneBusinessSeconds(props.intervals, props.piece.id, 'maquinado', clockNow)
+  const outsideHours = active && !isInsideWorkSchedule(clockNow)
   const uiStatus = maquinadoPieceUiStatus(active)
   const btn = 'min-h-[52px] rounded-xl px-5 py-3 text-[14px] font-bold transition disabled:opacity-50'
   const hasPdf = Boolean(props.pdfLabel && !props.pdfError)
@@ -193,7 +195,7 @@ export function BodegaPieceMaquinadoControls(props: Props) {
           </p>
           <p className="mt-2 text-[12px] leading-relaxed text-slate-600">
             {active
-              ? 'Cronómetro activo — al terminar pasa a detallado.'
+              ? 'Cuenta lun–vie de 8:00 a 17:30. A las 5:30 se detiene y a las 8:00 continúa. Fin lo para.'
               : 'Pulsa Inicio cuando empieces a maquinar esta pieza. El tiempo se detiene al pulsar Fin.'}
           </p>
           {props.minutes > 0 ? (
@@ -207,9 +209,10 @@ export function BodegaPieceMaquinadoControls(props: Props) {
           seconds={elapsedSec}
           active={active}
           label="Tiempo — Maquinado"
+          outsideHours={outsideHours}
           hint={
             active
-              ? 'El reloj corre desde Inicio. Al terminar la pieza pasa a detallado.'
+              ? 'Solo suma lun–vie de 8:00 a 17:30. Fuera de ese horario se detiene y sigue en el siguiente turno. Fin lo para.'
               : 'Pulsa Inicio cuando la pieza entre a la máquina CNC.'
           }
           businessMinutes={props.minutes}

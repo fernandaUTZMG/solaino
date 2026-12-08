@@ -342,7 +342,7 @@ export async function fetchProduccionProjectLive(
       (piece) => piece.maquinado_completed_at != null,
       machineRows,
       window,
-      'wall',
+      'business',
     )
     const lanes: Record<ProduccionTaskLane, ProduccionLiveBadge> = {
       disenadora: disenoBadge({
@@ -365,7 +365,7 @@ export async function fetchProduccionProjectLive(
       maquinado: shopBadge({
         finalized,
         enFoto,
-        mins: minutesOf(machineRows, window, 'wall'),
+        mins: minutesOf(machineRows, window, 'business'),
         finished: machineLines.filter((piece) => piece.done).length,
         total: machineLines.length,
         pieces: machineLines,

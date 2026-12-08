@@ -1,4 +1,4 @@
-import { pieceLaneElapsedSeconds, type BodegaPieceIntervalRow } from './bodegaPieceIntervalsRepo'
+import { pieceLaneBusinessSeconds, type BodegaPieceIntervalRow } from './bodegaPieceIntervalsRepo'
 import type { BodegaProjectPieceRow } from './bodegaPiecesRepo'
 
 /** Parsea H:M:S o M:S (p. ej. «1:21:4» del Overall de SURFCAM). */
@@ -57,13 +57,13 @@ export function pieceMaquinadoRealLabel(p: BodegaProjectPieceRow): string | null
   return null
 }
 
-/** Tiempo real en reloj (segundos) de intervalos lane maquinado. */
+/** Segundos de maquinado dentro del horario lun–vie 8:00–17:30. */
 export function maquinadoElapsedSeconds(
   intervals: BodegaPieceIntervalRow[],
   pieceId: string,
   now: Date = new Date(),
 ): number {
-  return pieceLaneElapsedSeconds(intervals, pieceId, 'maquinado', now)
+  return pieceLaneBusinessSeconds(intervals, pieceId, 'maquinado', now)
 }
 
 export function maquinadoTimeVarianceSeconds(estimatedSec: number | null, actualSec: number): number | null {

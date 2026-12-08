@@ -184,6 +184,28 @@ function calendarKey(y: number, m: number, d: number): number {
 
 
 
+/** True de lunes a viernes, desde las 8:00 y antes de las 17:30. */
+
+export function isInsideWorkSchedule(instant: Date, schedule: WorkSchedule = DEFAULT_SOLAINO_SCHEDULE): boolean {
+
+  if (!Number.isFinite(instant.getTime())) return false
+
+  const parts = getZonedParts(instant, resolveTimeZone(schedule))
+
+  if (!schedule.weekDays.includes(parts.dowMon1)) return false
+
+  const mins = toMinutes(parts.hour, parts.minute)
+
+  const startMin = toMinutes(schedule.start.hour, schedule.start.minute)
+
+  const endMin = toMinutes(schedule.end.hour, schedule.end.minute)
+
+  return mins >= startMin && mins < endMin
+
+}
+
+
+
 /**
 
  * Calcula minutos dentro de horario laboral entre `start` y `end`.
